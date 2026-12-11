@@ -272,6 +272,9 @@ figure.fig.photo img{width:100%;height:auto;display:block;border-radius:14px;
   #btnMenu{display:block}
   nav#toc{display:none;position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:40;border-radius:0;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;top:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));box-shadow:4px 0 24px rgba(0,0,0,.6)}
   nav#toc.open{display:block}
+  body.toc-open{overflow:hidden}
+  nav#toc button:last-child{margin-bottom:48px}
+  nav#toc{scrollbar-width:thin}
   .quiz-q .opts{grid-template-columns:1fr}
   .card{padding:16px}
 }
@@ -5581,7 +5584,7 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
       ph.hidden = false;
     } else if (ph) ph.hidden = true;
     tocBtns.forEach(b => b.classList.toggle("active", b.dataset.go === id));
-    $("toc").classList.remove("open");
+    $("toc").classList.remove("open");document.body.classList.remove("toc-open");
     window.scrollTo(0, 0);
     updateAnimations();
     initSim(id);
@@ -5691,7 +5694,7 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
     if (e.target.matches("input[type=range]")) SFX.tick();
   });
 
-  $("btnMenu").addEventListener("click", () => $("toc").classList.toggle("open"));
+  $("btnMenu").addEventListener("click", () => { const o=$("toc").classList.toggle("open"); document.body.classList.toggle("toc-open",o); });
 
   /* ===== Tinh nang bo sung: tien do, tim kiem, co chu, giao vien, doc, in, thi ===== */
   const LS = {
@@ -5725,7 +5728,7 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
     document.querySelectorAll(".home-card").forEach(c => {
       c.style.display = !q || c.textContent.toLowerCase().includes(q) ? "" : "none";
     });
-    if (q && window.innerWidth <= 900) $("toc").classList.add("open");
+    if (q && window.innerWidth <= 900) { $("toc").classList.add("open"); document.body.classList.add("toc-open"); }
   });
   // Co chu
   let fscale = LS.get("fscale", 100);
