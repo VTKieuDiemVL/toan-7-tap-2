@@ -360,8 +360,29 @@ body.teacher-mode .toolbar .role-switch button#btnTeacher{background:rgba(250,20
 .model3d-name{text-align:center;color:#dbeafe;font-size:1.08rem;margin-top:8px}
 .anim-bar{justify-content:center;margin-top:8px}
 .anim-paused,.anim-paused *{animation-play-state:paused!important}
+
+/* ===== Huong dan su dung ===== */
+.guide-cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+ margin:14px 0 4px;padding:16px 18px;border-radius:16px;font:inherit;color:#fff;
+ border:1px solid rgba(103,232,249,.65);
+ background:linear-gradient(120deg,rgba(8,145,178,.55),rgba(79,70,229,.45));
+ box-shadow:0 10px 28px rgba(8,145,178,.28);transition:transform .15s,box-shadow .15s}
+.guide-cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(8,145,178,.4)}
+.guide-cta .ic{font-size:2rem;line-height:1}
+.guide-cta .t{font-size:1.18rem;font-weight:800}
+.guide-cta .d{color:#dbeafe;margin-top:2px;line-height:1.5}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.guide-box{border:1px solid rgba(148,197,255,.32);border-radius:16px;padding:16px 18px;
+ background:linear-gradient(165deg,rgba(19,35,63,.92),rgba(10,20,40,.94))}
+.guide-box h3{color:#fff;font-size:1.12rem;margin:0 0 10px}
+.guide-box ul{margin:0;padding-left:20px;line-height:1.75}
+.guide-box li{margin:5px 0}
+.guide-box b{color:#a5f3fc}
+.guide-warn{border-color:rgba(250,204,21,.55);background:linear-gradient(165deg,rgba(66,52,8,.72),rgba(35,28,6,.9))}
+.guide-warn b{color:#fde68a}
+#huongdan h2{text-align:center}
 [hidden]{display:none!important}
-.lesson[hidden] *,#exam[hidden] *,#home[hidden] *,.tab-panel[hidden] *{animation-play-state:paused!important}
+.lesson[hidden] *,#exam[hidden] *,#home[hidden] *,#huongdan[hidden] *,.tab-panel[hidden] *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -400,7 +421,61 @@ body.teacher-mode .toolbar .role-switch button#btnTeacher{background:rgba(250,20
       <h2>Chào mừng bạn đến với trang học Toán 7 – Tập 2</h2>
       <p>Trang gồm <b>18 bài</b> (Bài 20 đến Bài 37) thuộc 5 chương của sách giáo khoa Toán 7 Tập 2 (Kết nối tri thức). Mỗi bài có <b>tóm tắt lí thuyết</b>, <b>ví dụ và lời giải</b>, <b>bài tập tự luyện</b> (trắc nghiệm tự chấm điểm và tự luận có lời giải đối chiếu) cùng <b>mô phỏng tương tác</b> ở những bài phù hợp. Cuối trang có <b>đề ôn tập tổng hợp</b> tự chấm điểm.</p>
       <p class="note">Chọn bài trong mục lục hoặc các thẻ dưới đây để bắt đầu.</p>
+      <button class="guide-cta" data-go="huongdan"><span class="ic">📘</span><span><span class="t">Hướng dẫn sử dụng</span><div class="d">Học sinh và giáo viên đọc trước khi học: tự luyện, nộp bài, đính kèm bài làm, in phiếu.</div></span></button>
       <div class="progress-box" id="progressBox"></div><div class="home-grid" id="homeGrid"></div>
+    </section>
+    <section id="huongdan" class="card" hidden>
+      <h2>📘 Hướng dẫn sử dụng</h2>
+      <p class="note" style="text-align:center">Đọc nhanh phần dành cho mình rồi bắt đầu học nhé.</p>
+      <div class="guide-grid">
+        <div class="guide-box">
+          <h3>1. Bắt đầu học</h3>
+          <ul>
+            <li>Bấm <b>☰ Mục lục</b> để chọn bài, hoặc gõ vào ô <b>Tìm bài, khái niệm...</b> ở trên cùng.</li>
+            <li>Mỗi bài có 4 phần: <b>Tóm tắt lí thuyết</b>, <b>Ví dụ</b>, <b>Bài tập</b> và <b>Mô phỏng</b>.</li>
+            <li>Bấm <b>A− / A+</b> để chỉnh cỡ chữ; nút <b>🔊 Âm thanh</b> để bật hoặc tắt tiếng.</li>
+            <li>Trong phần lí thuyết, bấm <b>🔈 Nghe tóm tắt</b> để nghe đọc toàn bộ tóm tắt của bài.</li>
+            <li>Hình vẽ có nút <b>− / + / Gốc</b> ở dưới để thu nhỏ, phóng to theo ý người học.</li>
+          </ul>
+        </div>
+        <div class="guide-box">
+          <h3>2. Học sinh tự luyện</h3>
+          <ul>
+            <li>Chọn vai <b>🎓 Học sinh</b>, rồi chọn <b>📖 Tự luyện</b>. Không cần điền họ tên, lớp.</li>
+            <li>Chọn đáp án câu nào là <b>hiện đúng/sai ngay câu đó</b>; chọn sai sẽ tự hiện <b>đáp án đúng kèm lời giải</b>.</li>
+            <li>Chọn lại được để học. Cuối bài bấm <b>Xem tổng kết</b> để xem số câu đúng.</li>
+            <li>Phần tự luận bấm <b>Xem lời giải</b> để đối chiếu sau khi đã tự làm.</li>
+          </ul>
+        </div>
+        <div class="guide-box">
+          <h3>3. Học sinh nộp bài cho giáo viên</h3>
+          <ul>
+            <li>Chọn vai <b>🎓 Học sinh</b>, rồi chọn <b>📝 Nộp bài cho giáo viên</b> và điền đúng <b>Họ tên</b>, <b>Lớp</b>.</li>
+            <li>Thời gian: <b>bài thường 60 phút</b>; <b>ôn tập và đề tổng hợp 90 phút</b>. Đồng hồ hiện khi em bắt đầu làm bài; hết giờ trang tự nộp bài.</li>
+            <li>Phần tự luận làm vào vở rồi chụp ảnh, hoặc làm thành file Word/PDF, bấm <b>📎 Đính kèm bài làm</b> (tối đa 10 file; mỗi file Word/PDF tối đa 5 MB).</li>
+            <li>Làm xong bấm <b>Nộp bài</b> ở cuối cùng. <b>Nộp thành công mới xem được đáp án và lời giải.</b></li>
+          </ul>
+        </div>
+        <div class="guide-box guide-warn">
+          <h3>4. Lưu ý khi nộp bài</h3>
+          <ul>
+            <li>Mỗi bài chỉ chọn <b>một trong hai</b> chế độ: đã bắt đầu <b>Tự luyện</b> thì không nộp bài được nữa; đã bắt đầu <b>Nộp bài</b> thì nộp xong mới tự luyện lại được.</li>
+            <li>Lỡ chọn nhầm mà <b>chưa làm gì</b> thì đổi qua chế độ kia được.</li>
+            <li>Đang nộp bài thì <b>không rời trang</b>, không chuyển tab hay mở ứng dụng khác: trang ghi nhận số lần và thời gian rời trang gửi kèm cho giáo viên.</li>
+            <li>Bài làm dở được lưu trên máy, mở lại vẫn còn; nhưng đồng hồ vẫn trừ tiếp thời gian đã trôi.</li>
+          </ul>
+        </div>
+        <div class="guide-box">
+          <h3>5. Dành cho giáo viên</h3>
+          <ul>
+            <li>Chọn vai <b>👩‍🏫 Giáo viên</b> để xem mọi đáp án, lời giải khi dạy trên lớp; không hiện khung họ tên, lớp.</li>
+            <li>Nút <b>⚙ Thu kết quả</b> chỉ hiện ở vai Giáo viên, dùng để cài địa chỉ nhận kết quả học sinh về Google Trang tính.</li>
+            <li>Bấm <b>🖨 In phiếu bài tập</b> (hoặc In phiếu ôn tập, In đề ôn tập) để in phiếu không kèm lời giải cho học sinh làm trên giấy.</li>
+            <li>Gửi link trang cho học sinh; khi giao bài, dặn học sinh chọn đúng <b>📝 Nộp bài cho giáo viên</b> và điền họ tên, lớp.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px;text-align:center">Chúc các em học tốt! — Học toán Online Cô Diễm</p>
     </section>
     <!-- ===== BÀI 36 ===== -->
 <section class="lesson card" style="--ch:#f472b6" id="lesson-bai36" hidden>
@@ -5532,7 +5607,7 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   const ready = id => !!document.getElementById("lesson-" + id);
   // Mục lục
   const toc = $("toc");
-  let tocHtml = "<h2>Mục lục</h2><button data-go='home'><b>Trang chủ</b></button>";
+  let tocHtml = "<h2>Mục lục</h2><button data-go='home'><b>Trang chủ</b></button><button data-go='huongdan'><b>📘 Hướng dẫn sử dụng</b></button>";
   CHAPTERS.forEach(ch => {
     tocHtml += `<div class="chap" style="color:${ch.color}">${ch.name}</div>`;
     ch.lessons.forEach(l => {
@@ -5570,10 +5645,11 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   function go(id) {
     window.__currentLessonId = id;
     $("home").hidden = id !== "home";
+    $("huongdan").hidden = id !== "huongdan";
     $("exam").hidden = id !== "exam";
     lessonSecs.forEach(([lid, s]) => { s.hidden = lid !== id; });
     let ph = $("placeholder");
-    if (id !== "home" && id !== "exam" && !ready(id)) {
+    if (id !== "home" && id !== "huongdan" && id !== "exam" && !ready(id)) {
       if (!ph) {
         ph = document.createElement("section");
         ph.id = "placeholder"; ph.className = "card";
