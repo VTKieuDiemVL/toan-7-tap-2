@@ -6773,7 +6773,7 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   }
 
   // Thu ket qua hoc sinh ve Google Trang tinh cua giao vien (Apps Script Web App)
-  const COLLECT_URL_MAC_DINH = "https://script.google.com/macros/s/AKfycbzICU6U502ybVqkTBi4unEac9pC2Evqfa66ZEa5kS-izjUUe8_qZ31NzgfXUJtvgbN5mw/exec"; // Giao vien co the gan san dia chi Web App vao day
+  const COLLECT_URL_MAC_DINH = "https://script.google.com/macros/s/AKfycbzFBSnNjwgxc8EuObES7EQ6UliQ9X94G2JGC3qDZSKwtiYh0U3CLu-fshXZ_JyjQEbvnQ/exec"; // Giao vien co the gan san dia chi Web App vao day
   const collectUrl = () => (LS.get("collectUrl", "") || COLLECT_URL_MAC_DINH || "").trim();
   const studentInfo = () => ({ name: (LS.get("studentName", "") || "").trim(), cls: (LS.get("studentClass", "") || "").trim() });
   function syncStudentInputs() {
