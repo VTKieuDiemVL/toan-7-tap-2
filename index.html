@@ -309,6 +309,7 @@ body.teacher-mode .toolbar .role-switch button#btnTeacher{background:rgba(250,20
 .leave-lock-box p{line-height:1.65}
 .leave-lock-milestone{background:rgba(255,255,255,.09);border:1px solid rgba(253,164,175,.55);border-radius:12px;padding:12px 16px;font-weight:700}
 .leave-lock-status{font-weight:700;color:#fde68a}
+.leave-lock-remote{font-weight:700;color:#7dd3fc}
 .leave-lock-form{margin-top:16px}
 .leave-lock-form[hidden]{display:none}
 .leave-lock-form label{display:block;font-weight:700;margin-bottom:8px}
@@ -454,7 +455,7 @@ box-shadow:0 0 0 4px rgba(250,204,21,.18),0 12px 30px rgba(0,0,0,.45)}
     <p class="note" id="collectStatus" aria-live="polite"></p>
     <hr>
     <h3 style="color:var(--accent2)">Mã giáo viên mở khóa bài</h3>
-    <p class="note">Khi học sinh đang nộp bài mà rời trang, chuyển tab hoặc thu nhỏ cửa sổ, trang tự nộp bài (nếu đã đủ họ tên, lớp) và khóa bài đó. Giáo viên nhập <b>mã giáo viên do cô đặt riêng</b> ở màn hình khóa để mở cho học sinh làm lại từ đầu. Mã này đã được gắn sẵn trong trang nên dùng được trên mọi máy học sinh, không hiển thị trong trang và không đổi được ngay trong trang; muốn đổi mã, giáo viên liên hệ Dash để gắn mã mới rồi cập nhật lại trang. Không cho học sinh biết mã.</p>
+    <p class="note">Khi học sinh đang nộp bài mà rời trang, chuyển tab hoặc thu nhỏ cửa sổ, trang tự nộp bài và khóa bài đó. Giáo viên mở khóa từ xa bằng cách gõ chữ <b>MỞ</b> vào cột <b>Mở khóa</b> trong bảng tính, hoặc nhập <b>mã giáo viên</b> trực tiếp ở màn hình khóa. <b>Mã giáo viên không lưu trong trang học sinh</b>: mã chỉ đặt trong Apps Script của giáo viên, trang gửi mã vừa nhập tới Apps Script để kiểm tra nên cách nhập mã trực tiếp cần có mạng và Apps Script bản mới nhất. Không cho học sinh biết mã.</p>
   </div>
 </div>
 <div class="layout">
@@ -468,7 +469,7 @@ box-shadow:0 0 0 4px rgba(250,204,21,.18),0 12px 30px rgba(0,0,0,.45)}
     </section>
     <section id="huongdan" class="card" hidden>
       <h2>📘 Hướng dẫn sử dụng</h2>
-      <div class="guide-alert" role="alert">⚠️ <b>Rời trang sẽ bị khóa bài:</b> đang nộp bài mà rời trang, chuyển tab, thu nhỏ cửa sổ hoặc mở ứng dụng khác thì bài tự nộp và bị khóa, chỉ giáo viên nhập mã mới mở lại được. Chụp ảnh qua nút <b>Đính kèm bài làm</b> thì được phép.</div>
+      <div class="guide-alert" role="alert">⚠️ <b>Rời trang sẽ bị khóa bài:</b> đang nộp bài mà rời trang, chuyển tab, thu nhỏ cửa sổ hoặc mở ứng dụng khác thì bài tự nộp và bị khóa, chỉ giáo viên mở lại được (mở từ xa qua bảng tính hoặc nhập mã trực tiếp). Chụp ảnh qua nút <b>Đính kèm bài làm</b> thì được phép.</div>
       <p class="note" style="text-align:center">Đọc nhanh phần dành cho mình rồi bắt đầu học nhé.</p>
       <div class="guide-grid">
         <div class="guide-box">
@@ -493,11 +494,11 @@ box-shadow:0 0 0 4px rgba(250,204,21,.18),0 12px 30px rgba(0,0,0,.45)}
         <div class="guide-box">
           <h3>3. Học sinh nộp bài cho giáo viên</h3>
           <ul>
-            <li>Chọn vai <b>🎓 Học sinh</b>, rồi chọn <b>📝 Nộp bài cho giáo viên</b> và điền đúng <b>Họ tên</b>, <b>Lớp</b>.</li>
+            <li>Chọn vai <b>🎓 Học sinh</b>, rồi chọn <b>📝 Nộp bài cho giáo viên</b> và điền đủ <b>Họ tên</b>, <b>Lớp</b> trước tiên. <b>Chưa điền đủ thì chưa chọn đáp án, chưa đính kèm bài làm được và đồng hồ chưa chạy.</b> Họ tên, lớp được lưu trên máy của em và chỉ gửi về bảng tính khi em nộp bài hoặc rời trang nên trang tự nộp.</li>
             <li>Thời gian: <b>bài thường 60 phút</b>; <b>ôn tập và đề tổng hợp 90 phút</b>. Đồng hồ hiện khi em bắt đầu làm bài; hết giờ trang tự nộp bài.</li>
             <li>Phần tự luận làm vào vở rồi chụp ảnh, hoặc làm thành file Word/PDF, bấm <b>📎 Đính kèm bài làm</b> (tối đa 10 file; mỗi file Word/PDF tối đa 5 MB).</li>
             <li>Làm xong bấm <b>Nộp bài</b> ở cuối cùng. <b>Nộp thành công mới xem được đáp án và lời giải.</b></li>
-            <li><b>Căn dặn quan trọng:</b> đang làm bài thì <b>không rời trang, không chuyển tab, không thu nhỏ cửa sổ, không mở ứng dụng khác</b>. Rời trang là bài <b>tự nộp và bị khóa</b>, chỉ <b>giáo viên</b> mới mở lại được; quay lại chỉ thấy thông báo khóa kèm mốc tiến độ lúc rời trang, không làm tiếp được.</li>
+            <li><b>Căn dặn quan trọng:</b> đang làm bài thì <b>không rời trang, không chuyển tab, không thu nhỏ cửa sổ, không mở ứng dụng khác</b>. Rời trang là bài <b>tự nộp và bị khóa</b>, chỉ <b>giáo viên</b> mới mở lại được; quay lại chỉ thấy thông báo khóa kèm mốc tiến độ lúc rời trang, không làm tiếp được. Bị khóa thì <b>báo giáo viên và chờ giáo viên mở từ xa</b>: giữ nguyên màn hình khóa, trang tự kiểm tra và tự mở khi giáo viên cho phép; không tự ý rời trang.</li>
             <li>Muốn chụp ảnh bài làm thì bấm <b>📎 Đính kèm bài làm</b> rồi chụp/chọn ảnh trong luồng đó: cách này <b>được phép</b>, trang bị ẩn hoặc mất tiêu điểm khi mở máy ảnh/chọn file cũng <b>không bị khóa, không tự nộp</b>.</li>
           </ul>
         </div>
@@ -507,7 +508,7 @@ box-shadow:0 0 0 4px rgba(250,204,21,.18),0 12px 30px rgba(0,0,0,.45)}
             <li>Mỗi bài chỉ chọn <b>một trong hai</b> chế độ: đã bắt đầu <b>Tự luyện</b> thì không nộp bài được nữa; đã bắt đầu <b>Nộp bài</b> thì nộp xong mới tự luyện lại được.</li>
             <li>Lỡ chọn nhầm mà <b>chưa làm gì</b> thì đổi qua chế độ kia được.</li>
             <li>Đang nộp bài thì <b>không rời trang</b>, không chuyển tab, không thu nhỏ cửa sổ và không mở ứng dụng khác. Chỉ cần rời trang một lần là bài bị <b>khóa hẳn</b>: trang tự nộp ngay nếu em đã điền đủ họ tên, lớp; nếu thiếu họ tên/lớp hoặc mất mạng thì bài vẫn khóa nhưng chưa gửi được cho giáo viên.</li>
-            <li>Quay lại trang, em chỉ thấy <b>thông báo bài đã khóa</b> kèm mốc lúc rời trang: đã làm bao nhiêu câu Phần A, bao nhiêu ý Phần B, Phần C đã đính kèm chưa và rời bao lâu. Em không tự mở khóa hay làm tiếp được; hãy báo giáo viên.</li>
+            <li>Quay lại trang, em chỉ thấy <b>thông báo bài đã khóa</b> kèm mốc lúc rời trang: đã làm bao nhiêu câu Phần A, bao nhiêu ý Phần B, Phần C đã đính kèm chưa và rời bao lâu. Em không tự mở khóa hay làm tiếp được; hãy <b>báo giáo viên, giữ nguyên màn hình khóa và chờ giáo viên mở từ xa</b> — trang tự kiểm tra mỗi 10 giây (hoặc bấm <b>Kiểm tra mở khóa</b>) và tự mở cho em làm lại từ đầu khi giáo viên cho phép. Không tự ý rời trang. Nếu em chưa điền đủ họ tên/lớp nên bài chưa gửi được về bảng tính thì mở từ xa không dùng được, phải nhờ giáo viên nhập mã trực tiếp.</li>
             <li>Chụp ảnh bằng máy ảnh điện thoại hoặc chọn ảnh/file qua nút <b>📎 Đính kèm bài làm</b> thì <b>được phép</b>: dù trang bị ẩn/mất tiêu điểm trong lúc chụp, chọn và xử lí file, bài cũng <b>không bị khóa, không tự nộp</b>. Chỉ rời trang <b>ngoài luồng đính kèm</b> mới bị khóa. Bấm <b>Nộp bài</b> bình thường cũng không bị khóa.</li>
             <li>Khi nộp bài (kể cả hết giờ hoặc rời trang nên trang tự nộp), giáo viên nhận kèm <b>tiến độ chi tiết</b>: Phần A, Phần B đã làm bao nhiêu câu/ý, câu/ý nào đúng, sai hay chưa làm, Phần C có đính kèm bài làm hay chưa, kèm mốc lúc rời trang nếu có.</li>
           </ul>
@@ -517,7 +518,7 @@ box-shadow:0 0 0 4px rgba(250,204,21,.18),0 12px 30px rgba(0,0,0,.45)}
           <ul>
             <li>Chọn vai <b>👩‍🏫 Giáo viên</b> để xem mọi đáp án, lời giải khi dạy trên lớp; không hiện khung họ tên, lớp.</li>
             <li>Nút <b>⚙ Thu kết quả</b> chỉ hiện ở vai Giáo viên, dùng để cài địa chỉ nhận kết quả học sinh về Google Trang tính.</li>
-            <li>Học sinh rời trang khi đang nộp bài thì bài tự nộp (nếu đủ họ tên, lớp) và bị khóa. Ở màn hình khóa, giáo viên bấm <b>Giáo viên mở khóa</b>, nhập đúng <b>mã giáo viên do cô đặt riêng</b> thì học sinh được <b>làm lại bài đó từ đầu</b>. Mã đã gắn sẵn trong trang, dùng được trên mọi máy học sinh; không cho học sinh biết mã. Muốn đổi mã, giáo viên liên hệ Dash để gắn mã mới rồi cập nhật lại trang.</li>
+            <li>Học sinh rời trang khi đang nộp bài thì bài tự nộp (nếu đủ họ tên, lớp) và bị khóa. <b>Mở khóa từ xa:</b> trong Google Trang tính, ở dòng bài nộp của học sinh đó, giáo viên gõ chữ <b>MỞ</b> vào cột <b>Mở khóa</b>; trang trên máy học sinh tự kiểm tra mỗi 10 giây và tự mở cho học sinh <b>làm lại bài đó từ đầu</b>, giáo viên không cần chạm vào máy học sinh. <b>Dự phòng:</b> ở màn hình khóa, giáo viên bấm <b>Giáo viên mở khóa</b>, nhập đúng <b>mã giáo viên</b>. Mã <b>không lưu trong trang học sinh</b> mà chỉ đặt trong Apps Script của giáo viên; trang gửi mã vừa nhập tới Apps Script để kiểm tra nên cần có mạng và Apps Script bản mới nhất. Không cho học sinh biết mã.</li>
             <li>Bấm <b>🖨 In phiếu bài tập</b> (hoặc In phiếu ôn tập, In đề ôn tập) để in phiếu không kèm lời giải cho học sinh làm trên giấy.</li>
             <li>Gửi link trang cho học sinh; khi giao bài, dặn học sinh chọn đúng <b>📝 Nộp bài cho giáo viên</b> và điền họ tên, lớp.</li>
           </ul>
@@ -5895,44 +5896,46 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   const leaveLocked = LS.get("leaveLocked", {}) || {};
   function saveLeaveLocked() { LS.set("leaveLocked", leaveLocked); }
   function isLeaveLocked(id) { return !!(id && leaveLocked[id]); }
-  // Ma giao vien do co dat rieng, gan san dang bam SHA-256 (khong ghi ma ro
-  // trong trang), dung duoc tren moi may hoc sinh. Xoa ma cu luu tren may
-  // (neu co) de khong con tac dung.
+  // Ma giao vien KHONG luu trong trang hoc sinh (khong ma ro, khong ban
+  // bam): ma chi dat trong Apps Script cua giao vien, trang gui ma vua
+  // nhap toi Apps Script kiem tra (kiemTraMaGV) roi moi mo khoa.
   try { localStorage.removeItem("t7t2-teacherCode"); } catch (e) {}
-  const TEACHER_CODE_HASH = "e410bd127104134b51629854b21baac4ca0bf30fdddc14eaef1a76a90409dec7";
-  function sha256Hex(ascii) {
-    const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
-    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-    const bytes = unescape(encodeURIComponent(ascii));
-    const bitLen = bytes.length * 8;
-    const words = [];
-    for (let i = 0; i < bytes.length; i++) words[i >> 2] = (words[i >> 2] || 0) | (bytes.charCodeAt(i) << (24 - (i % 4) * 8));
-    words[bitLen >> 5] = (words[bitLen >> 5] || 0) | (0x80 << (24 - (bitLen % 32)));
-    words[((bitLen + 64) >> 9 << 4) + 15] = bitLen;
-    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
-    for (let block = 0; block < words.length; block += 16) {
-      const w = Array.from({length: 16}, (_, i) => words[block + i] | 0);
-      for (let i = 16; i < 64; i++) {
-        const s0 = rotr(w[i-15],7) ^ rotr(w[i-15],18) ^ (w[i-15] >>> 3);
-        const s1 = rotr(w[i-2],17) ^ rotr(w[i-2],19) ^ (w[i-2] >>> 10);
-        w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
-      }
-      let [a,b,c,d,e,f,g,hh] = H;
-      for (let i = 0; i < 64; i++) {
-        const S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
-        const ch = (e & f) ^ (~e & g);
-        const t1 = (hh + S1 + ch + K[i] + (w[i] | 0)) | 0;
-        const S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
-        const maj = (a & b) ^ (a & c) ^ (b & c);
-        const t2 = (S0 + maj) | 0;
-        hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
-      }
-      H = H.map((v, i) => (v + [a,b,c,d,e,f,g,hh][i]) | 0);
-    }
-    return H.map(v => ("00000000" + (v >>> 0).toString(16)).slice(-8)).join("");
+  // Ho ten/lop luu tren may hoc sinh, chi gui ve bang tinh khi nop bai
+  // hoac roi trang tu nop. Che do Nop bai bat buoc dien du hai o nay moi
+  // duoc chon dap an/dinh kem va dong ho moi bat dau tinh gio.
+  function savedStudentInfo() {
+    return { name: (LS.get("studentName", "") || "").trim(),
+             cls: (LS.get("studentClass", "") || "").trim() };
   }
-  function isTeacherCode(input) {
-    return sha256Hex(String(input || "").trim()) === TEACHER_CODE_HASH;
+  function hasStudentInfo(id) {
+    const g = btGroups[id];
+    const nameInput = g && g.host ? g.host.querySelector(".student-name") : null;
+    const clsInput = g && g.host ? g.host.querySelector(".student-class") : null;
+    const saved = savedStudentInfo();
+    const name = nameInput ? nameInput.value.trim() : saved.name;
+    const cls = clsInput ? clsInput.value.trim() : saved.cls;
+    return !!(name && cls);
+  }
+  function isAssignGateActive(id) {
+    return !!id && !document.body.classList.contains("teacher-mode") &&
+      !isPracticeLocked(id) && (!isPracticeMode() || isAssignLocked(id));
+  }
+  let lastRequireStudentInfoAt = 0;
+  function requireStudentInfo(id) {
+    if (hasStudentInfo(id)) return true;
+    if (Date.now() - lastRequireStudentInfoAt < 1200) return false;
+    lastRequireStudentInfoAt = Date.now();
+    showSolLockToast("✏️ Em điền đủ Họ tên và Lớp trước khi làm bài nhé. Chưa điền đủ thì chưa chọn đáp án, chưa đính kèm được và đồng hồ chưa chạy.", 5000);
+    const g = btGroups[id];
+    if (g && g.host) {
+      const empty = [...g.host.querySelectorAll(".student-name, .student-class")]
+        .find(i => !i.value.trim());
+      if (empty) {
+        empty.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => empty.focus(), 350);
+      }
+    }
+    return false;
   }
   const draftAnswers = LS.get("draftAnswers", {}) || {};
   let activeAssignId = LS.get("activeAssignId", "") || "";
@@ -5993,9 +5996,19 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   function assignLimitMin(id) { return /^bai\d+$/.test(id || "") ? 60 : 90; }
   function startAssignTimer(id, force) {
     if (!id || document.body.classList.contains("teacher-mode")) return;
-    if (force || !assignDeadlines[id] || !assignDeadlines[id].deadline) {
+    if (!hasStudentInfo(id)) {
+      // Chua dien du ho ten/lop: dong ho chua chay. Han cu (ban truoc tinh
+      // gio tu luc go mot o) bo di de khi dien du moi tinh tu dau.
+      const old = assignDeadlines[id];
+      if (old && !old.startedAt) { delete assignDeadlines[id]; saveAssignDeadlines(); }
+      updateAssignTimerUI();
+      return;
+    }
+    if (force || !assignDeadlines[id] || !assignDeadlines[id].deadline ||
+        !assignDeadlines[id].startedAt) {
       const limitMin = assignLimitMin(id);
-      assignDeadlines[id] = { deadline: Date.now() + limitMin * 60000, limitMin, warned5: false, autoTried: false };
+      assignDeadlines[id] = { deadline: Date.now() + limitMin * 60000, limitMin,
+        warned5: false, autoTried: false, startedAt: Date.now() };
       saveAssignDeadlines();
     }
     updateAssignTimerUI();
@@ -6162,8 +6175,10 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
       '<p>Em đã rời trang, chuyển tab, thu nhỏ cửa sổ hoặc mở ứng dụng khác khi đang nộp bài cho giáo viên nên bài này đã bị khóa và không làm tiếp được.</p>' +
       '<p class="leave-lock-milestone" data-leave-lock-milestone></p>' +
       '<p class="leave-lock-status" data-leave-lock-status aria-live="polite"></p>' +
-      '<p>Hãy báo giáo viên. Chỉ giáo viên nhập đúng mã mới mở khóa cho em làm lại từ đầu.</p>' +
-      '<div class="btns"><button type="button" data-leave-unlock-toggle>Giáo viên mở khóa</button>' +
+      '<p class="leave-lock-remote" data-leave-remote-status aria-live="polite"></p>' +
+      '<p>Hãy báo giáo viên và giữ nguyên màn hình này chờ giáo viên mở khóa từ xa; trang tự mở khi giáo viên cho phép. Không tự ý rời trang.</p>' +
+      '<div class="btns"><button type="button" data-leave-remote-check>Kiểm tra mở khóa</button>' +
+      '<button type="button" data-leave-unlock-toggle>Giáo viên mở khóa</button>' +
       '<button type="button" class="secondary" data-leave-lock-home>Về trang chủ</button></div>' +
       '<div class="leave-lock-form" data-leave-unlock-form hidden>' +
       '<label for="leaveUnlockCode">Nhập mã giáo viên</label>' +
@@ -6180,23 +6195,130 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
       error.textContent = "";
       if (!form.hidden) { input.value = ""; input.focus(); }
     });
+    ov.querySelector("[data-leave-remote-check]").addEventListener("click", () => {
+      if (leaveLockCurrentId) checkRemoteUnlock(leaveLockCurrentId, true);
+    });
     ov.querySelector("[data-leave-lock-home]").addEventListener("click", () => {
       hideLeaveLock();
       go("home");
     });
+    const confirmBtn = ov.querySelector("[data-leave-unlock-confirm]");
+    let teacherCodeChecking = false;
     const confirmUnlock = () => {
-      if (!leaveLockCurrentId || !isLeaveLocked(leaveLockCurrentId)) { hideLeaveLock(); return; }
-      if (!isTeacherCode(input.value)) {
-        error.textContent = "Mã giáo viên chưa đúng. Bài vẫn đang khóa.";
-        input.select();
+      const id = leaveLockCurrentId;
+      if (!id || !isLeaveLocked(id)) { hideLeaveLock(); return; }
+      if (teacherCodeChecking) return;
+      const code = input.value.trim();
+      if (!code) {
+        error.textContent = "Giáo viên nhập mã giáo viên rồi bấm mở khóa.";
+        input.focus();
         return;
       }
-      unlockLeaveLocked(leaveLockCurrentId);
+      const url = collectUrl();
+      if (!url) {
+        error.textContent = "Chưa kiểm tra được mã giáo viên vì trang chưa có địa chỉ thu kết quả. Bài vẫn đang khóa; hãy chờ giáo viên mở từ xa bằng chữ MỞ trong bảng tính.";
+        return;
+      }
+      // Ma khong luu trong trang: gui ma vua nhap toi Apps Script kiem tra
+      // qua JSONP (kiemTraMaGV), chi mo khi nhan {dungMa:true}.
+      teacherCodeChecking = true;
+      confirmBtn.disabled = true;
+      input.disabled = true;
+      error.textContent = "Đang kiểm tra mã giáo viên với bảng tính...";
+      const cbName = "__t7t2MaGV" + Date.now() + Math.floor(Math.random() * 1e6);
+      const script = document.createElement("script");
+      let done = false;
+      const finish = (dungMa, failed) => {
+        if (done) return; done = true;
+        teacherCodeChecking = false;
+        confirmBtn.disabled = false;
+        input.disabled = false;
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        script.remove();
+        if (!isLeaveLocked(id)) return;
+        if (dungMa) { unlockLeaveLocked(id); return; }
+        error.textContent = failed
+          ? "Chưa kiểm tra được mã giáo viên (có thể do mất mạng hoặc Apps Script chưa cập nhật bản mới). Bài vẫn đang khóa; kiểm tra mạng rồi thử lại, hoặc chờ giáo viên mở từ xa bằng chữ MỞ trong bảng tính."
+          : "Mã giáo viên chưa đúng. Bài vẫn đang khóa.";
+        input.select();
+      };
+      window[cbName] = data => finish(!!(data && data.dungMa), false);
+      script.onerror = () => finish(false, true);
+      script.src = url + (url.includes("?") ? "&" : "?") +
+        "kiemTraMaGV=" + encodeURIComponent(code) + "&callback=" + cbName;
+      document.head.appendChild(script);
+      setTimeout(() => finish(false, true), 15000);
     };
     ov.querySelector("[data-leave-unlock-confirm]").addEventListener("click", confirmUnlock);
     input.addEventListener("keydown", e => { if (e.key === "Enter") confirmUnlock(); });
     leaveLockOverlay = ov;
     return ov;
+  }
+  // Mo khoa tu xa qua bang tinh: moi lan khoa sinh maKhoa rieng gui kem
+  // bai nop; giao vien go chu MO vao cot Mo khoa o dong cua hoc sinh,
+  // trang kiem tra bang JSONP (doGet cua Apps Script) moi 10 giay.
+  let leaveRemoteTimer = null, leaveRemoteChecking = false;
+  function remoteUnlockAvailable(rec) {
+    return !!(rec && rec.maKhoa && rec.submitState === "sent" && collectUrl());
+  }
+  function setRemoteStatus(text) {
+    if (!leaveLockOverlay) return;
+    const el = leaveLockOverlay.querySelector("[data-leave-remote-status]");
+    if (el) el.textContent = text || "";
+  }
+  function stopRemotePolling() {
+    if (leaveRemoteTimer) { clearInterval(leaveRemoteTimer); leaveRemoteTimer = null; }
+  }
+  function checkRemoteUnlock(id, manual) {
+    const rec = leaveLocked[id];
+    if (!rec || leaveRemoteChecking) return;
+    if (!remoteUnlockAvailable(rec)) {
+      if (manual) setRemoteStatus(remoteUnavailableText(rec));
+      return;
+    }
+    leaveRemoteChecking = true;
+    if (manual) setRemoteStatus("Đang kiểm tra giáo viên đã mở khóa chưa...");
+    const cbName = "__t7t2MoKhoa" + Date.now() + Math.floor(Math.random() * 1e6);
+    const script = document.createElement("script");
+    let done = false;
+    const finish = (moKhoa, failed) => {
+      if (done) return; done = true;
+      leaveRemoteChecking = false;
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      script.remove();
+      if (!isLeaveLocked(id)) return;
+      if (moKhoa) { stopRemotePolling(); unlockLeaveLocked(id); return; }
+      if (manual) setRemoteStatus(failed
+        ? "Chưa kiểm tra được (có thể do mất mạng). Em giữ nguyên màn hình này, trang sẽ tự kiểm tra lại."
+        : "Giáo viên chưa mở khóa. Em chờ giáo viên mở từ xa; trang tự kiểm tra mỗi 10 giây.");
+    };
+    window[cbName] = data => finish(!!(data && data.moKhoa), false);
+    script.onerror = () => finish(false, true);
+    const url = collectUrl();
+    script.src = url + (url.includes("?") ? "&" : "?") +
+      "maKhoa=" + encodeURIComponent(rec.maKhoa) + "&callback=" + cbName;
+    document.head.appendChild(script);
+    setTimeout(() => finish(false, true), 15000);
+  }
+  function remoteUnavailableText(rec) {
+    if (rec && rec.submitState === "missing-info")
+      return "Mở khóa từ xa không dùng được vì em chưa điền đủ họ tên và lớp nên bài chưa gửi được về bảng tính. Hãy nhờ giáo viên nhập mã trực tiếp bằng nút Giáo viên mở khóa.";
+    if (rec && rec.submitState === "sending")
+      return "Trang đang gửi bài về bảng tính; gửi xong sẽ tự chờ giáo viên mở khóa từ xa.";
+    return "Mở khóa từ xa không dùng được cho lần khóa này (bài chưa gửi được về bảng tính). Hãy nhờ giáo viên nhập mã trực tiếp bằng nút Giáo viên mở khóa.";
+  }
+  function startRemotePolling(id) {
+    stopRemotePolling();
+    const rec = leaveLocked[id];
+    const btn = leaveLockOverlay && leaveLockOverlay.querySelector("[data-leave-remote-check]");
+    if (btn) btn.hidden = !remoteUnlockAvailable(rec);
+    if (!remoteUnlockAvailable(rec)) { setRemoteStatus(remoteUnavailableText(rec)); return; }
+    setRemoteStatus("Đang chờ giáo viên mở khóa từ xa: trang tự kiểm tra mỗi 10 giây, giáo viên cho phép là bài tự mở cho em làm lại từ đầu.");
+    leaveRemoteTimer = setInterval(() => {
+      if (!isLeaveLocked(id) || leaveLockCurrentId !== id) { stopRemotePolling(); return; }
+      checkRemoteUnlock(id, false);
+    }, 10000);
+    checkRemoteUnlock(id, false);
   }
   function leaveLockStatusText(rec) {
     if (!rec) return "";
@@ -6224,8 +6346,10 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
     const g = btGroups[id];
     if (g) setGroupInputsDisabled(g, true);
     ov.hidden = false;
+    startRemotePolling(id);
   }
   function hideLeaveLock() {
+    stopRemotePolling();
     leaveLockCurrentId = "";
     if (leaveLockOverlay) leaveLockOverlay.hidden = true;
   }
@@ -6247,7 +6371,9 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   function lockOnLeave(id, eventIndex) {
     if (!id || isLeaveLocked(id)) return;
     const rec = Object.assign(
-      { at: Date.now(), eventIndex, submitState: "pending" },
+      { at: Date.now(), eventIndex, submitState: "pending",
+        maKhoa: "K" + Date.now().toString(36).toUpperCase() + "-" +
+          Math.random().toString(36).slice(2, 8).toUpperCase() },
       progressCountsAtLeave(id));
     leaveLocked[id] = rec; saveLeaveLocked();
     clearAssignTimer(id); // bai da khoa: khong dem gio / tu nop lai nua
@@ -6385,14 +6511,16 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
     return (!id || id === "home") ? null : id;
   }
   function markAssignLocked(id, force) {
-    if (!id || document.body.classList.contains("teacher-mode")) return;
-    if (isPracticeLocked(id)) return; // da chon Tu luyen: khong nop bai duoc nua
+    if (!id || document.body.classList.contains("teacher-mode")) return false;
+    if (isPracticeLocked(id)) return false; // da chon Tu luyen: khong nop bai duoc nua
+    if (!hasStudentInfo(id)) return false; // chua du ho ten/lop: chua khoa, chua tinh gio
     const g = btGroups[id];
     // Da nop Giao bai thanh cong thi mo khoa; chi khoa lai khi Lam lai (force)
-    if (g && g.submittedModes && g.submittedModes.giaobai && !force) return;
+    if (g && g.submittedModes && g.submittedModes.giaobai && !force) return false;
     if (!assignLocked[id]) { assignLocked[id] = true; saveAssignLocked(); }
     startAssignTimer(id, !!force); // bat dau lam that: dem nguoc 60/90 phut
     setActiveAssign(id);
+    return true;
   }
   function clearAssignLocked(id) {
     if (id && assignLocked[id]) { delete assignLocked[id]; saveAssignLocked(); }
@@ -6703,6 +6831,7 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
       phanA: a ? a[0] + "/" + a[1] : "", phanB: b ? b[0] + "/" + b[1] : "",
       roiTrang: leave.text,
       tienDoChiTiet: progressDetail(g, id),
+      maKhoa: (leaveLocked[id] && leaveLocked[id].maKhoa) || "",
       soLanRoiTrang: leave.count,
       thoiGianRoiTrangGiay: leave.seconds,
       thoiGian: new Date().toLocaleString("vi-VN")
@@ -6852,6 +6981,12 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
     input.addEventListener("change", async () => {
       startFilePickerFlow(true); // dang xu li anh/file vua chon: van khong khoa
       try {
+      if (isAssignGateActive(g.id) && !hasStudentInfo(g.id)) {
+        input.value = "";
+        showStatus("Em điền đủ Họ tên và Lớp trước khi đính kèm bài làm nhé.", "warn");
+        requireStudentInfo(g.id);
+        return;
+      }
       const files = [...input.files];
       input.value = "";
       if (!files.length) return;
@@ -6918,6 +7053,10 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   async function submitGroup(id, options) {
     const g = btGroups[id]; if (!g || g.submitting) return false;
     if (isLeaveLocked(id) && !(options && options.fromLeaveLock)) { showLeaveLock(id); return false; }
+    if (!(options && options.fromLeaveLock) && isAssignGateActive(id) && !hasStudentInfo(id)) {
+      requireStudentInfo(id);
+      return false;
+    }
     g.submitting = true;
     saveDraftForGroup(id);
     setGroupInputsDisabled(g, true); // khoa lua chon trong luc nop, tranh sua dap an sau khi cham
@@ -7212,7 +7351,7 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
     info.className = "student-info";
     info.innerHTML = '<label>Họ tên <input class="student-name" type="text" placeholder="Nhập họ tên" autocomplete="name"></label>' +
       '<label>Lớp <input class="student-class" type="text" placeholder="Ví dụ: 7A1" autocomplete="off"></label>' +
-      '<span class="note">Nhập họ tên và lớp trước khi làm bài; thông tin được lưu lại cho các bài sau. Lời giải chỉ mở sau khi bấm Nộp bài ở cuối cùng.</span>';
+           '<span class="note"><b>Điền đủ họ tên và lớp mới chọn đáp án, đính kèm bài làm được và đồng hồ mới chạy.</b> Thông tin lưu trên máy này cho các bài sau, chỉ gửi về bảng tính khi nộp bài hoặc rời trang tự nộp. Lời giải chỉ mở sau khi bấm Nộp bài ở cuối cùng.</span>' 
     const hostH2 = host.querySelector(":scope > h2");
     if (hostH2) hostH2.after(info); else host.prepend(info);
     const assignWarn = document.createElement("div");
@@ -7313,6 +7452,11 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
       return;
     }
     if (e.target.matches('input[type="radio"], input[type="file"]')) {
+      if (!hasStudentInfo(host.dataset.btGroup)) {
+        if (e.target.type === "radio") e.target.checked = false;
+        requireStudentInfo(host.dataset.btGroup);
+        return;
+      }
       startAssignIfNeeded(host.dataset.btGroup);
       saveDraftForGroup(host.dataset.btGroup);
     }
@@ -7320,8 +7464,14 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   document.addEventListener("input", e => {
     if (isPracticeMode() || document.body.classList.contains("teacher-mode")) return;
     const host = e.target.closest("[data-bt-group]");
-    if (host && e.target.matches(".student-name, .student-class") && e.target.value.trim())
-      startAssignIfNeeded(host.dataset.btGroup);
+    if (!host || !e.target.matches(".student-name, .student-class")) return;
+    const id = host.dataset.btGroup;
+    if (!hasStudentInfo(id)) return; // chua du: chua khoa che do, dong ho chua chay
+    const saved = savedStudentInfo(); // ban luu truoc khi go them (listener luu chay sau)
+    const justCompleted = !(saved.name && saved.cls);
+    startAssignIfNeeded(id);
+    if (justCompleted && isAssignGateActive(id))
+      showSolLockToast("✅ Đã đủ họ tên và lớp. Đồng hồ bắt đầu tính giờ làm bài.", 4000);
   }, true);
   const _goModeGuard = go;
   go = function (id) {
@@ -7344,6 +7494,29 @@ exam: { intro: "Một hộp có 5 viên bi đỏ và 7 viên bi xanh, các viên
   // luong duoc bat ngay tu pointerdown/touchstart/click, truoc khi may anh
   // hoac hop chon file lam trang an/mat tieu diem, va khong het han theo
   // thoi gian trong luc chup/chon/xu li file.
+  // Chua dien du ho ten/lop o che do Nop bai: chan chon dap an, dinh kem,
+  // nop/lam lai ngay tu pointerdown/click/phim, nhac dien truoc. Dang ky
+  // truoc cac listener luong dinh kem ben duoi de khong mo may anh nham.
+  function blockWithoutStudentInfo(e) {
+    if (!e.target.closest) return;
+    const host = e.target.closest("[data-bt-group]");
+    if (!host) return;
+    const id = host.dataset.btGroup;
+    if (!isAssignGateActive(id) || hasStudentInfo(id)) return;
+    if (!e.target.closest('.quiz label, .dungsai label, input[type="radio"], ' +
+        '.photo-attach .photo-btn, .photo-attach input[type="file"], ' +
+        '[data-final-grade], [data-final-retry]')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    requireStudentInfo(id);
+  }
+  document.addEventListener("pointerdown", blockWithoutStudentInfo, true);
+  document.addEventListener("touchstart", blockWithoutStudentInfo, { capture: true, passive: false });
+  document.addEventListener("click", blockWithoutStudentInfo, true);
+  document.addEventListener("keydown", e => {
+    if (e.key === " " || e.key === "Enter" || e.key.startsWith("Arrow"))
+      blockWithoutStudentInfo(e);
+  }, true);
   function isAttachTrigger(e) {
     if (!e.target.closest) return false;
     const box = e.target.closest(".photo-attach");
